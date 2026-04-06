@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🔐 AgentGuard
+
+> Secure AI Agent for Developer Workflows — powered by Auth0 Token Vault
+
+**Built for the [Authorized to Act](https://auth0.devpost.com/) Hackathon**
+
+## What it does
+
+AgentGuard is an AI-powered developer assistant that securely accesses GitHub and Google Calendar on your behalf, using Auth0 Token Vault for zero-knowledge credential management.
+
+The agent **never sees, stores, or logs your raw credentials**. Token Vault handles all token storage, exchange, and lifecycle management.
+
+### Key Features
+
+- 🔐 **Zero-Knowledge Security** — Tokens never touch the application. Auth0 Token Vault handles all credential storage and exchange.
+- 👁️ **Full Transparency** — Permission dashboard shows exactly what scopes the agent has for each service.
+- 🛡️ **Step-Up Authentication** — Destructive actions (merge, delete, deploy) require re-authentication via Auth0.
+- 🤖 **AI-Powered Chat** — Natural language interface for GitHub operations and calendar management.
+- 📊 **Activity Feed** — Real-time log of every action the agent takes.
+
+## Architecture
+
+```
+User → Auth0 Login → Token Vault (stores GitHub/Google tokens)
+                  ↓
+     Next.js App → AI Agent
+                  ↓
+     Token Vault → GitHub API / Google Calendar API
+                  ↓
+     Step-up Auth → Sensitive actions require re-authentication
+```
+
+## Tech Stack
+
+- **Auth0 Token Vault** — Secure third-party token management
+- **Auth0 for AI Agents** — Authentication, step-up auth, session management
+- **Next.js 14** (App Router) — Full-stack React framework
+- **TypeScript** — Type-safe development
+- **Tailwind CSS** — Styling
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
+cp .env.example .env.local
+# Fill in your Auth0 credentials
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+AUTH0_SECRET=
+AUTH0_BASE_URL=http://localhost:3000
+AUTH0_ISSUER_BASE_URL=https://your-tenant.auth0.com
+AUTH0_CLIENT_ID=
+AUTH0_CLIENT_SECRET=
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Demo
 
-## Learn More
+[Watch Demo Video](https://drive.google.com/file/d/1HZCBf6jRk3gr3gDkO1EU_duyd6j_xF8y/view)
 
-To learn more about Next.js, take a look at the following resources:
+## Blog Post
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+See our [detailed blog post](./BLOG.md) about building AgentGuard and the zero-knowledge credential pattern.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
